@@ -10,9 +10,9 @@
   <img src="https://img.shields.io/badge/Platform-Windows-lightgrey?style=for-the-badge" alt="Platform">
 </p>
 
-=============================================================================================================================================================================================================================================================
+
 # German
-=============================================================================================================================================================================================================================================================
+
 
 # Vaultify – Passwort-Manager (WPF, .NET Framework 4.7.2)
 Eine sichere Passwort-Manager-Anwendung, entwickelt mit WPF und C#. Dieses Projekt ist Teil meines Einstiegs in die Softwareentwicklung.
@@ -57,9 +57,9 @@ Dieses Projekt steht unter der MIT-Lizenz.
 
 
 
-============================================================================================================================================================================================================================================================= ====== ========================================================= ==================================================================================================================================================================================================================================================
+
 # English
-=============================================================================================================================================================================================================================================================
+
 
 # Vaultify – Passwort-Manager (WPF, .NET Framework 4.7.2)
 A secure password manager application developed with WPF and C#. This project is part of my entry into software development.
@@ -124,4 +124,5 @@ Not recommended for actual password management
 This project was developed with the assistance of AI tools, inspired by established password management applications, and created as part of my transition into the IT industry.
 
 # License
+
 This project is licensed under the MIT License - see the LICENSE file for details.
