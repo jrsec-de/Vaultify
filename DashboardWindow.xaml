@@ -1,0 +1,290 @@
+﻿<Window x:Class="Vaultify.DashboardWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Vaultify "
+        Height="600"
+        Width="950"
+        WindowStartupLocation="CenterScreen"
+        Background="White"
+        FontFamily="Segoe UI">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="250"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Sidebar -->
+        <Border Grid.Column="0"
+                Background="#f8f9fa"
+                BorderBrush="#dee2e6"
+                BorderThickness="0,0,1,0">
+
+            <StackPanel>
+                <!-- Sidebar Header -->
+                <Border Background="#dc3545"
+                        Padding="18">
+                    <StackPanel>
+                        <TextBlock Text="Vaultify"
+                                   FontSize="18"
+                                   FontWeight="Bold"
+                                   Foreground="White"/>
+                        <TextBlock Text="Willkommen zurück!"
+                                   FontSize="11"
+                                   Foreground="White"
+                                   Opacity="0.9"
+                                   Margin="0,3,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Navigation Buttons -->
+                <StackPanel Margin="12,20,12,0">
+                    <Button x:Name="BtnAllPasswords"
+                            Content="Alle Passwörter"
+                            Background="#6c757d"
+                            Foreground="White"
+                            BorderThickness="0"
+                            Padding="12,10"
+                            Margin="0,0,0,8"
+                            FontSize="13"
+                            Cursor="Hand"
+                            Click="BtnAllPasswords_Click"/>
+
+                    <Button x:Name="BtnAddPassword"
+                            Content=" Neues Passwort"
+                            Background="#28a745"
+                            Foreground="White"
+                            BorderThickness="0"
+                            Padding="12,10"
+                            Margin="0,0,0,8"
+                            FontSize="13"
+                            Cursor="Hand"
+                            Click="BtnAddPassword_Click"/>
+
+                    <Button x:Name="BtnGeneratePassword"
+                            Content="Passwort generieren"
+                            Background="#007bff"
+                            Foreground="White"
+                            BorderThickness="0"
+                            Padding="12,10"
+                            Margin="0,0,0,8"
+                            FontSize="13"
+                            Cursor="Hand"
+                            Click="BtnGeneratePassword_Click"/>
+
+                    <Button x:Name="BtnSettings"
+                            Content=" Einstellungen"
+                            Background="#6c757d"
+                            Foreground="White"
+                            BorderThickness="0"
+                            Padding="12,10"
+                            Margin="0,0,0,20"
+                            FontSize="13"
+                            Cursor="Hand"
+                            Click="BtnSettings_Click"/>
+
+                    <!-- Trennlinie -->
+                    <Border Height="1" 
+                            Background="#dee2e6"
+                            Margin="0,0,0,15"/>
+
+                    <!-- Ausloggen Button -->
+                    <Button x:Name="BtnLogout"
+                            Content="Ausloggen"
+                            Background="White"
+                            Foreground="#dc3545"
+                            BorderBrush="#dc3545"
+                            BorderThickness="1.5"
+                            Padding="12,10"
+                            FontSize="13"
+                            FontWeight="SemiBold"
+                            Cursor="Hand"
+                            Click="BtnLogout_Click"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- Hauptbereich -->
+        <Border Grid.Column="1" 
+                Background="White"
+                Padding="15">
+
+            <Grid>
+                <!-- Ansicht 1: Passwort-Liste -->
+                <Border x:Name="AllPasswordsContent">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- Kopfbereich mit Suche -->
+                        <Border Grid.Row="0"
+                                Background="#f8f9fa"
+                                CornerRadius="6"
+                                Padding="12"
+                                Margin="0,0,0,12">
+                            <StackPanel>
+                                <TextBlock Text="Meine gespeicherten Passwörter"
+                                           FontSize="16"
+                                           FontWeight="SemiBold"
+                                           Foreground="#212529"
+                                           Margin="0,0,0,10"/>
+
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBox x:Name="SearchBox"
+                                             Background="White"
+                                             Foreground="#212529"
+                                             BorderBrush="#adb5bd"
+                                             BorderThickness="1"
+                                             Padding="10"
+                                             Width="220"
+                                             FontSize="13"
+                                             Text="Suchen..."/>
+
+                                    <!-- Kleiner Such-Button (optional) -->
+                                    <Button Content="Enter"
+                                            Background="#6c757d"
+                                            Foreground="White"
+                                            Margin="8,0,0,0"
+                                            Padding="12,10"
+                                            FontSize="13"
+                                            Cursor="Hand"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Passwort-Liste -->
+                        <ScrollViewer Grid.Row="1"
+                                      VerticalScrollBarVisibility="Auto">
+                            <StackPanel x:Name="PasswordList">
+                                <!-- Leer-Zustand -->
+                                <Border Background="#f8f9fa"
+                                        CornerRadius="6"
+                                        Padding="25"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        Margin="0,40,0,0">
+                                    <StackPanel>
+                                        <TextBlock Text="Noch keine Passwörter"
+                                                   FontSize="16"
+                                                   FontWeight="Medium"
+                                                   Foreground="#6c757d"
+                                                   HorizontalAlignment="Center"/>
+
+                                        <TextBlock Text="Klicke auf 'Neues Passwort' um dein erstes Passwort zu speichern!"
+                                                   FontSize="13"
+                                                   Foreground="#adb5bd"
+                                                   Margin="0,10,0,0"
+                                                   HorizontalAlignment="Center"
+                                                   TextWrapping="Wrap"
+                                                   TextAlignment="Center"/>
+
+                                        <Button Content="Erstes Passwort hinzufügen"
+                                                Background="#28a745"
+                                                Foreground="White"
+                                                BorderThickness="0"
+                                                Padding="14,10"
+                                                Margin="0,15,0,0"
+                                                FontSize="13"
+                                                HorizontalAlignment="Center"
+                                                Cursor="Hand"
+                                                Click="BtnAddPassword_Click"/>
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </Grid>
+                </Border>
+
+                <!-- Ansicht 2: Passwort hinzufügen -->
+                <Border x:Name="AddPasswordContent"
+                        Background="#f8f9fa"
+                        BorderBrush="#dee2e6"
+                        BorderThickness="1"
+                        CornerRadius="8"
+                        Padding="20"
+                        Width="380"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Visibility="Collapsed">
+
+                    <StackPanel>
+                        <TextBlock Text="Neues Passwort speichern"
+                                   FontSize="17"
+                                   FontWeight="Bold"
+                                   Foreground="#212529"
+                                   Margin="0,0,0,20"/>
+
+                        <!-- Website -->
+                        <TextBlock Text="Website oder App:"
+                                   Foreground="#495057"
+                                   FontSize="13"
+                                   Margin="0,0,0,5"/>
+                        <TextBox x:Name="TxtWebsite"
+                                 Background="White"
+                                 Foreground="#212529"
+                                 BorderBrush="#adb5bd"
+                                 BorderThickness="1"
+                                 Padding="10"
+                                 FontSize="13"
+                                 Margin="0,0,0,12"/>
+
+                        <!-- Benutzername -->
+                        <TextBlock Text="Benutzername oder E-Mail:"
+                                   Foreground="#495057"
+                                   FontSize="13"
+                                   Margin="0,0,0,5"/>
+                        <TextBox x:Name="TxtUsername"
+                                 Background="White"
+                                 Foreground="#212529"
+                                 BorderBrush="#adb5bd"
+                                 BorderThickness="1"
+                                 Padding="10"
+                                 FontSize="13"
+                                 Margin="0,0,0,12"/>
+
+                        <!-- Passwort -->
+                        <TextBlock Text="Passwort:"
+                                   Foreground="#495057"
+                                   FontSize="13"
+                                   Margin="0,0,0,5"/>
+                        <PasswordBox x:Name="TxtPassword"
+                                     Background="White"
+                                     Foreground="#212529"
+                                     BorderBrush="#adb5bd"
+                                     BorderThickness="1"
+                                     Padding="10"
+                                     FontSize="13"
+                                     Margin="0,0,0,20"/>
+
+                        <!-- Buttons -->
+                        <StackPanel Orientation="Horizontal"
+                                    HorizontalAlignment="Right">
+                            <Button Content="Abbrechen"
+                                    Background="White"
+                                    Foreground="#6c757d"
+                                    BorderBrush="#adb5bd"
+                                    BorderThickness="1"
+                                    Padding="14,10"
+                                    Margin="0,0,10,0"
+                                    FontSize="13"
+                                    Cursor="Hand"
+                                    Click="BtnCancelAdd_Click"/>
+
+                            <Button Content="Speichern"
+                                    Background="#28a745"
+                                    Foreground="White"
+                                    BorderThickness="0"
+                                    Padding="14,10"
+                                    FontSize="13"
+                                    FontWeight="SemiBold"
+                                    Cursor="Hand"
+                                    Click="BtnSavePassword_Click"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
